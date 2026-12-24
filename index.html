@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة مستر ناصر رحيم | اختبار العلوم التفاعلي</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            min-height: 100vh;
+            color: #f8fafc;
+            transition: font-size 0.2s ease;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.12);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.99);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        /* Zoom wrapper scaling */
+        #zoom-container {
+            transform-origin: top center;
+            transition: transform 0.25s ease;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden pb-20">
+
+    <!-- Top Fixed Navigation & Zoom Toolbar -->
+    <header class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md border-b border-slate-700/80 shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-indigo-300 leading-tight">
+                        مستر ناصر رحيم
+                    </h1>
+                    <p class="text-xs text-slate-400 font-semibold">الوحدة الرابعة: الأرض - الشمس - القمر</p>
+                </div>
+            </div>
+
+            <!-- Zoom Controls -->
+            <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 rounded-xl p-1.5">
+                <span class="text-xs text-slate-400 font-bold px-2 hidden sm:inline">الزووم:</span>
+                <button onclick="adjustZoom(-0.1)" title="تصغير" class="p-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white transition active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 12H4"></path></svg>
+                </button>
+                <span id="zoom-level" class="text-xs font-bold text-sky-400 min-w-[44px] text-center">100%</span>
+                <button onclick="adjustZoom(0.1)" title="تكبير" class="p-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white transition active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                </button>
+                <button onclick="resetZoom()" title="إعادة ضبط" class="px-2.5 py-1.5 rounded-lg bg-sky-600/30 hover:bg-sky-600/50 text-sky-300 text-xs font-bold transition">
+                    100%
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container with Zoom -->
+    <main class="max-w-4xl mx-auto px-4 pt-6 sm:pt-8">
+        <div id="zoom-container">
+
+            <!-- Welcome Screen -->
+            <section id="welcome-screen" class="glass-card rounded-3xl p-6 sm:p-10 text-center animate-fade-in">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-sm font-bold mb-6">
+                    ✨ بنك أسئلة شامل وتفاعلي (45 سؤالاً)
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mb-4">
+                    اختبار العلوم مع <span class="text-sky-400">مستر ناصر رحيم</span>
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+                    مراجعة شاملة على درسي <strong>الأرض والنظام الشمسي (الحركة الظاهرية للشمس وتعاقب فصول السنة)</strong> و<strong>أطوار القمر وخسوف القمر</strong>.
+                </p>
+
+                <!-- Sections Breakdown -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
+                    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4">
+                        <div class="text-2xl font-black text-sky-400 mb-1">20</div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-300">اختر من متعدد</div>
+                    </div>
+                    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4">
+                        <div class="text-2xl font-black text-emerald-400 mb-1">10</div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-300">صح وخطأ</div>
+                    </div>
+                    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4">
+                        <div class="text-2xl font-black text-amber-400 mb-1">5</div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-300">ماذا يحدث (اختر)</div>
+                    </div>
+                    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4">
+                        <div class="text-2xl font-black text-purple-400 mb-1">10</div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-300">علل (اختر)</div>
+                    </div>
+                </div>
+
+                <!-- Student Name Input -->
+                <div class="max-w-md mx-auto mb-6">
+                    <label for="student-name" class="block text-right text-sm font-bold text-slate-300 mb-2">اكتب اسمك (اختياري) للظهور في النتيجة:</label>
+                    <input type="text" id="student-name" placeholder="مثال: أحمد محمد" class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-600 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 text-white outline-none transition text-center font-bold">
+                </div>
+
+                <!-- Start Button -->
+                <button onclick="startQuiz()" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-lg shadow-xl shadow-sky-500/25 transition transform hover:-translate-y-0.5 active:scale-95">
+                    ابدأ الاختبار الآن 🚀
+                </button>
+            </section>
+
+            <!-- Quiz Screen -->
+            <section id="quiz-screen" class="hidden animate-fade-in">
+                <!-- Progress & Stats Bar -->
+                <div class="glass-card rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <span id="section-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-500/20 text-sky-300 border border-sky-400/30">
+                            اختر من متعدد
+                        </span>
+                        <span class="text-sm font-bold text-slate-300">
+                            سؤال <span id="current-q-num" class="text-white">1</span> من <span id="total-q-num">45</span>
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm font-bold">
+                        <span class="text-emerald-400">✓ <span id="score-correct">0</span></span>
+                        <span class="text-rose-400">✗ <span id="score-wrong">0</span></span>
+                    </div>
+                    <div class="w-full bg-slate-700/80 h-2.5 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-indigo-500 transition-all duration-300" style="width: 2%;"></div>
+                    </div>
+                </div>
+
+                <!-- Question Card -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 mb-5">
+                    <h3 id="question-text" class="text-xl sm:text-2xl font-extrabold text-white leading-relaxed mb-6">
+                        نص السؤال يظهر هنا...
+                    </h3>
+
+                    <!-- Options Container -->
+                    <div id="options-container" class="grid grid-cols-1 gap-3">
+                        <!-- Dynamically populated -->
+                    </div>
+
+                    <!-- Feedback Box -->
+                    <div id="feedback-box" class="hidden mt-6 p-4 rounded-2xl border animate-fade-in">
+                        <div class="flex items-start gap-3">
+                            <span id="feedback-icon" class="text-2xl"></span>
+                            <div>
+                                <div id="feedback-title" class="font-extrabold text-base mb-1"></div>
+                                <div id="feedback-explanation" class="text-sm text-slate-200 leading-relaxed"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex items-center justify-between gap-3">
+                    <button id="prev-btn" onclick="prevQuestion()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold transition disabled:opacity-40 disabled:cursor-not-allowed">
+                        السابق
+                    </button>
+                    <button id="next-btn" onclick="nextQuestion()" class="px-8 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold shadow-lg transition disabled:opacity-50 disabled:cursor-not-allowed">
+                        التالي ←
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Screen -->
+            <section id="result-screen" class="hidden glass-card rounded-3xl p-6 sm:p-10 text-center animate-fade-in">
+                <div id="result-emoji" class="text-6xl mb-4">🏆</div>
+                <h2 class="text-3xl font-black text-white mb-2">انتهى الاختبار!</h2>
+                <p id="result-student-name" class="text-sky-300 font-bold text-lg mb-6"></p>
+
+                <div class="inline-flex flex-col items-center justify-center w-40 h-40 rounded-full border-4 border-sky-400 bg-slate-900/60 shadow-2xl shadow-sky-500/20 mb-8">
+                    <span id="final-percentage" class="text-4xl font-black text-white">0%</span>
+                    <span id="final-score-text" class="text-sm font-bold text-slate-300 mt-1">0 / 45</span>
+                </div>
+
+                <div id="result-message" class="max-w-lg mx-auto text-slate-200 font-semibold text-base sm:text-lg mb-8"></div>
+
+                <!-- Breakdown -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 text-sm">
+                    <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+                        <div class="text-sky-400 font-bold">اختر (20)</div>
+                        <div id="stat-mcq" class="text-lg font-black text-white mt-1">0 / 20</div>
+                    </div>
+                    <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+                        <div class="text-emerald-400 font-bold">صح وخطأ (10)</div>
+                        <div id="stat-tf" class="text-lg font-black text-white mt-1">0 / 10</div>
+                    </div>
+                    <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+                        <div class="text-amber-400 font-bold">ماذا يحدث (5)</div>
+                        <div id="stat-what" class="text-lg font-black text-white mt-1">0 / 5</div>
+                    </div>
+                    <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+                        <div class="text-purple-400 font-bold">علل (10)</div>
+                        <div id="stat-why" class="text-lg font-black text-white mt-1">0 / 10</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="restartQuiz()" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold shadow-lg transition">
+                        إعادة الاختبار 🔄
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        // Complete 45-Question Bank strictly derived from شرح.pdf
+        const questions = [
+            // === القسم الأول: 20 سؤال اختر من متعدد ===
+            {
+                type: 'mcq',
+                badge: 'اختر من متعدد (1/20)',
+                q: 'تحدث الحركة الظاهرية للشمس في السماء نتيجة:',
+                options: ['دوران الشمس حول الأرض', 'دوران الأرض حول الشمس', 'دوران الأرض حول محورها', 'دوران القمر حول الأرض'],
+                answer: 2,
+                exp: 'تدور الأرض حول محورها من الغرب إلى الشرق فتبدو الشمس وكأنها تتحرك ظاهرياً من الشرق إلى الغرب.'
+            },
+            {
+                type: 'mcq',
+                badge: 'اختر من متعدد (2/20)',
+                q: 'يكون أكبر ارتفاع ظاهري للشمس في فصل:',
+                options: ['الشتاء', 'الربيع', 'الصيف', 'الخريف'],
+                answer: 2,
+                exp: 'يصل الارتفاع الظاهري للشمس إلى أقصى ارتفاع له في فصل الصيف، وأقل ارتفاع في فصل الشتاء.'
+            },
+            {
+                type: 'mcq',
+                badge: 'اختر من متعدد (3/20)',
+                q: 'يكون طول الظل المتكون للأجسام أقل ما يمكن وقت:',
+                options: ['الشروق', 'الغروب', 'الظهيرة', 'المساء'],
+                answer: 2,
+                exp: 'وقت الظهيرة يكون الارتفاع الظاهري للشمس أكبر ما يمكن، فيكون طول الظل أقل ما يمكن (علاقة عكسية).'
+            },
+            {
+                type: 'mcq',
+                badge: 'اختر من متعدد (4/20)',
+                q: 'ساعة شمسية قديمة استخدمها الإنسان لتحديد الوقت اعتماداً على طول واتجاه الظل هي:',
+                options: ['البوصلة', 'المزولة', 'الساعة الرملية', 'التلسكوب'],
+                answer: 1,
+                exp: 'المزولة هي الساعة الشمسية القديمة التي تعتمد على الحركة الظاهرية للشمس.'
+            },
+            {
+                type: 'mcq',
+                badge: 'اختر من متعدد (5/20)',
+                q: 'يميل الطرف الشمالي لمحور الأرض في فصل الصيف نحو الشمس بزاوية مقدارها:',
+                options: ['12.5 درجة', '23.5 درجة', '33.5 درجة', '90 درجة'],
+                answer: 1,
+                exp: 'يميل محور الأرض بزاوية ثابتة قدرها 23.5° عن الخط العمودي على مستوى مدارها.'
+            },
+            {
+                type: 'mcq',
+                badge: 'اختر من متعدد (6/20)',
+                q: 'يبدأ الانقلاب الصيفي في يوم:',
+                options: ['21 مارس', '21 يونيو', '23 سبتمبر', '22 ديسمبر'],
+                answer: 1,
+                exp: 'الانقلاب الصيفي يكون يوم 21 يونيو، بينما الانقلاب الشتوي يوم 22 ديسمبر.'
+            },
+            {
+                type: 'mcq',
+                badge: 'اختر من متعدد (7/20)',
+                q: 'يتساوى عدد ساعات النهار مع عدد ساعات الليل تقريباً في فصلي:',
+                options: ['الصيف والشتاء', 'الربيع والخريف', 'الصيف والربيع', 'الشتاء والخريف'],
+                answer: 1,
+                exp: 'في فصلي الربيع (21 مارس) والخريف (23 سبتمبر) يكون طول النهار مساوياً لطول الليل تقريباً.'
+            },
+            {
+                type: 'mcq',
+                badge: 'اختر من متعدد (8/20)',
+                q: 'من أمثلة المحاصيل الصيفية التي تحتاج إلى درجات حرارة مرتفعة:',
+                options: ['البرتقال', 'القمح', 'الخس', 'البطيخ'],
+                answer: 3,
+                exp: 'البطيخ والخيار والكوسة محاصيل صيفية، بينما البرتقال والقمح والخس محاصيل شتوية.'
+            },
+            {
+                type: 'mcq',
+                badge: 'اختر من متعدد (9/20)',
+                q: 'من أمثلة المحاصيل التي تجود زراعتها في فصل الشتاء:',
+                options: ['البطيخ', 'الخيار', 'البرتقال', 'الكوسة'],
+                answer: 2,
+                exp: 'البرتقال يحتاج إلى درجات حرارة منخفضة لذلك يزرع في فصل الشتاء.'
+            },
+            {
+                type: 'mcq',
+                badge: 'اختر من متعدد (10/20)',
+                q: 'تدور الكواكب حول الشمس في مدارات:',
+                options: ['مستقيمة', 'دائرية تماماً', 'بيضاوية', 'متعرجة'],
+                answer: 2,
+                exp: 'تدور الكواكب الثمانية حول الشمس في مدارات بيضاوية مختلفة البعد عن الشمس.'
+            },
+            {
+                type: 'mcq',
+                badge: 'اختر من متعدد (11/20)',
+                q: 'أبعد كوكب صخري عن الشمس هو كوكب:',
+                options: ['عطارد', 'الأرض', 'المريخ', 'نبتون'],
+                answer: 2,
+                exp: 'الكواكب الصخرية (الداخلية) هي: عطارد، الزهرة، الأرض، المريخ (أبعدها).'
+            },
+            {
+                type: 'mcq',
+                badge: 'اختر من متعدد (12/20)',
+                q: 'كوكب له قشرة رقيقة جداً مليئة بالحفر الناتجة عن سقوط النيازك:',
+                options: ['عطارد', 'الأرض', 'المريخ', 'نبتون'],
+                answer: 0,
+                exp: 'عطارد هو أقرب كوكب للشمس وله قشرة رقيقة مليئة بالحفر.'
+            },
+            {
+                type: 'mcq',
+                badge: 'اختر من متعدد (13/20)',
+                q: 'يتلون الغلاف الجوي لكوكب ........... بلون أزرق مخضر لوجود غاز الميثان:',
+                options: ['عطارد', 'المشترى', 'أورانوس', 'زحل'],
+                answer: 2,
+                exp: 'غلاف كوكب أورانوس يحتوي على غاز الميثان الذي يعطيه لوناً أزرق مخضراً.'
+            },
+            {
+                type: 'mcq',
+                badge: 'اختر من متعدد (14/20)',
+                q: 'أكبر الكواكب الغازية وأقرب كوكب صخري للشمس هما على الترتيب:',
+                options: ['زحل وعطارد', 'المشترى وعطارد', 'المشترى والمريخ', 'نبتون والزهرة'],
+                answer: 1,
+                exp: 'المشترى أكبر الكواكب حجماً، وعطارد هو الأقرب للشمس.'
+            },
+            {
+                type: 'mcq',
+                badge: 'اختر من متعدد (15/20)',
+                q: 'يحتوي الغلاف الجوي لكوكب ........... بشكل رئيسي على غازي الأكسجين والنيتروجين:',
+                options: ['عطارد', 'الزهرة', 'الأرض', 'المريخ'],
+                answer: 2,
+                exp: 'الأرض يُسمى بكوكب الحياة لاحتواء غلافه الجوي على الأكسجين والنيتروجين.'
+            },
+            {
+                type: 'mcq',
+                badge: 'اختر من متعدد (16/20)',
+                q: 'يدور القمر حول الأرض في زمن قدره تقريباً:',
+                options: ['24 ساعة', '7 أيام', '29.5 يوم', '365.25 يوم'],
+                answer: 2,
+                exp: 'يستغرق القمر 29.5 يوماً تقريباً لإتمام دورة كاملة حول الأرض وحول محوره.'
+            },
+            {
+                type: 'mcq',
+                badge: 'اختر من متعدد (17/20)',
+                q: 'عدد أطوار القمر خلال الشهر العربي أثناء دورانه حول الأرض:',
+                options: ['4 أطوار', '6 أطوار', '8 أطوار', '12 طوراً'],
+                answer: 2,
+                exp: 'يمر القمر بـ 8 أطوار: هلال أول، تربيع أول، أحدب أول، بدر، أحدب ثانٍ، تربيع ثانٍ، هلال ثانٍ، محاق.'
+            },
+            {
+                type: 'mcq',
+                badge: 'اختر من متعدد (18/20)',
+                q: 'طور القمر في منتصف الشهر العربي (بعد مرور 14 يوماً) يسمى:',
+                options: ['هلالاً أول', 'تربيعاً أول', 'بدراً', 'محاقاً'],
+                answer: 2,
+                exp: 'في طور البدر يكون وجه القمر المواجه للأرض مضيئاً بالكامل.'
+            },
+            {
+                type: 'mcq',
+                badge: 'اختر من متعدد (19/20)',
+                q: 'يظهر القمر على هيئة قرص مضيء باللون الأحمر الخافت في حالة:',
+                options: ['الخسوف الكلي', 'الخسوف الجزئي', 'اللاخسوف (شبه الظل)', 'المحاق'],
+                answer: 2,
+                exp: 'عندما يقع القمر بالكامل في منطقة شبه ظل الأرض يُرى أحمر خافتاً ولا يُعد خسوفاً.'
+            },
+            {
+                type: 'mcq',
+                badge: 'اختر من متعدد (20/20)',
+                q: 'يعكس سطح القمر حوالي ........... من ضوء الشمس الذي يسقط عليه:',
+                options: ['12%', '25%', '50%', '90%'],
+                answer: 0,
+                exp: 'وفقاً لمعلومات الدرس، يعكس سطح القمر حوالي 12% من ضوء الشمس الساقط عليه.'
+            },
+
+            // === القسم الثاني: 10 أسئلة صح وخطأ ===
+            {
+                type: 'tf',
+                badge: 'صح وخطأ (1/10)',
+                q: 'يترتب على دوران الأرض حول محورها أمام الشمس تعاقب فصول السنة الأربعة.',
+                options: ['صحيح (✓)', 'خطأ (✗)'],
+                answer: 1,
+                exp: 'خطأ؛ دوران الأرض حول محورها يسبب تعاقب الليل والنهار، بينما دورانها حول الشمس وميل محورها يسبب الفصول الأربعة.'
+            },
+            {
+                type: 'tf',
+                badge: 'صح وخطأ (2/10)',
+                q: 'كلما زاد الارتفاع الظاهري للشمس قل طول الظل المتكون للأجسام.',
+                options: ['صحيح (✓)', 'خطأ (✗)'],
+                answer: 0,
+                exp: 'صحيح؛ العلاقة بين الارتفاع الظاهري للشمس وطول الظل علاقة عكسية.'
+            },
+            {
+                type: 'tf',
+                badge: 'صح وخطأ (3/10)',
+                q: 'في فصل الشتاء يكون عدد ساعات النهار أكبر من عدد ساعات الليل.',
+                options: ['صحيح (✓)', 'خطأ (✗)'],
+                answer: 1,
+                exp: 'خطأ؛ في الشتاء يكون الليل أطول من النهار، بينما في الصيف يكون النهار أطول من الليل.'
+            },
+            {
+                type: 'tf',
+                badge: 'صح وخطأ (4/10)',
+                q: 'كوكب أورانوس كوكب غازي ليس له قشرة ويتكون من غازات وجليد.',
+                options: ['صحيح (✓)', 'خطأ (✗)'],
+                answer: 0,
+                exp: 'صحيح؛ الكواكب الخارجية (المشترى وزحل وأورانوس ونبتون) كواكب غازية ليس لها قشرة صلبة.'
+            },
+            {
+                type: 'tf',
+                badge: 'صح وخطأ (5/10)',
+                q: 'كوكب المريخ هو أول كواكب المجموعة الشمسية الخارجية.',
+                options: ['صحيح (✓)', 'خطأ (✗)'],
+                answer: 1,
+                exp: 'خطأ؛ المريخ هو آخر الكواكب الداخلية (الصخرية)، وأول الكواكب الخارجية هو المشترى.'
+            },
+            {
+                type: 'tf',
+                badge: 'صح وخطأ (6/10)',
+                q: 'تدور الكواكب في مدارات بيضاوية مختلفة البعد عن الشمس.',
+                options: ['صحيح (✓)', 'خطأ (✗)'],
+                answer: 0,
+                exp: 'صحيح؛ لذلك لا تتصادم الكواكب مع بعضها أثناء حركتها.'
+            },
+            {
+                type: 'tf',
+                badge: 'صح وخطأ (7/10)',
+                q: 'يظهر القمر في طور التربيع الأول بعد مرور 7 أيام تقريباً من الشهر العربي.',
+                options: ['صحيح (✓)', 'خطأ (✗)'],
+                answer: 0,
+                exp: 'صحيح؛ في التربيع الأول يكون نصف القمر مضيئاً من الجهة اليمنى بعد 7 أيام.'
+            },
+            {
+                type: 'tf',
+                badge: 'صح وخطأ (8/10)',
+                q: 'يدور القمر حول الأرض من الشمال إلى الجنوب.',
+                options: ['صحيح (✓)', 'خطأ (✗)'],
+                answer: 1,
+                exp: 'خطأ؛ يدور القمر حول الأرض من الشرق إلى الغرب.'
+            },
+            {
+                type: 'tf',
+                badge: 'صح وخطأ (9/10)',
+                q: 'الأجسام الشفافة لا يتكون لها ظل لأنها تسمح بنفاذ الضوء خلالها.',
+                options: ['صحيح (✓)', 'خطأ (✗)'],
+                answer: 0,
+                exp: 'صحيح؛ بينما الأجسام المعتمة هي التي يتكون لها ظل لأنها لا تسمح بنفاذ الضوء.'
+            },
+            {
+                type: 'tf',
+                badge: 'صح وخطأ (10/10)',
+                q: 'يحدث خسوف القمر دائماً عندما يكون القمر في طور المحاق.',
+                options: ['صحيح (✓)', 'خطأ (✗)'],
+                answer: 1,
+                exp: 'خطأ؛ يحدث خسوف القمر في منتصف الشهر العربي عندما يكون القمر في طور البدر.'
+            },
+
+            // === القسم الثالث: 5 أسئلة ماذا يحدث (في صورة اختر) ===
+            {
+                type: 'what',
+                badge: 'ماذا يحدث (1/5)',
+                q: 'ماذا يحدث عند دخول القمر بالكامل في منطقة ظل الأرض؟',
+                options: ['يحدث خسوف كلي للقمر', 'يحدث خسوف جزئي للقمر', 'يحدث كسوف للشمس', 'لا يحدث أي خسوف'],
+                answer: 0,
+                exp: 'عندما يقع القمر بالكامل في ظل الأرض يظهر كقرص معتم وهو ما يسمى بالخسوف الكلي.'
+            },
+            {
+                type: 'what',
+                badge: 'ماذا يحدث (2/5)',
+                q: 'ماذا يحدث عند دخول جزء من القمر في منطقة ظل الأرض والجزء الآخر في شبه الظل؟',
+                options: ['يحدث خسوف كلي للقمر', 'يحدث خسوف جزئي للقمر', 'يظهر القمر بدراً مضيئاً', 'يتكون طور المحاق'],
+                answer: 1,
+                exp: 'يظهر القمر كقرص ناقص الإضاءة ويُعرف بالخسوف الجزئي للقمر.'
+            },
+            {
+                type: 'what',
+                badge: 'ماذا يحدث (3/5)',
+                q: 'ماذا يحدث عند دوران الأرض حول الشمس مرة كل 365.25 يوماً مع ميل محورها؟',
+                options: ['تعاقب الليل والنهار', 'تعاقب فصول السنة الأربعة', 'حدوث أطوار القمر', 'حدوث خسوف القمر'],
+                answer: 1,
+                exp: 'تؤدي هذه الحركة مع ميل المحور إلى اختلاف زوايا سقوط أشعة الشمس وتعاقب الفصول الأربعة.'
+            },
+            {
+                type: 'what',
+                badge: 'ماذا يحدث (4/5)',
+                q: 'ماذا يحدث عند تقريب جسم معتم (مثل كرة) من مصدر الضوء؟',
+                options: ['يقل حجم الظل المتكون', 'يتسع الظل ويزداد حجمه', 'يختفي الظل تماماً', 'لا يتغير حجم الظل'],
+                answer: 1,
+                exp: 'كلما اقترب الجسم المعتم من مصدر الضوء زاد حجم الظل المتكون على الحائل.'
+            },
+            {
+                type: 'what',
+                badge: 'ماذا يحدث (5/5)',
+                q: 'ماذا يحدث عند وقوع القمر على الخط الواصل بين الشمس والأرض؟',
+                options: ['يحدث خسوف للقمر', 'يحدث كسوف للشمس', 'تتعاقب الفصول الأربعة', 'يصبح الليل أطول من النهار'],
+                answer: 1,
+                exp: 'عند وقوع القمر بين الشمس والأرض يحجب ضوء الشمس عن الأرض فتحدث ظاهرة كسوف الشمس.'
+            },
+
+            // === القسم الرابع: 10 أسئلة علل لما يأتي (في صورة اختر) ===
+            {
+                type: 'why',
+                badge: 'علل (1/10)',
+                q: 'علل: طول الظل المتكون وقت الظهيرة يكون أقل ما يمكن؟',
+                options: ['لأن الارتفاع الظاهري للشمس يكون أقل ما يمكن', 'لأن الارتفاع الظاهري للشمس يكون أكبر ما يمكن', 'بسبب دوران القمر حول الأرض', 'لأن الشمس تختفي خلف السحب'],
+                answer: 1,
+                exp: 'كلما زاد الارتفاع الظاهري للشمس قل طول الظل المتكون للأجسام.'
+            },
+            {
+                type: 'why',
+                badge: 'علل (2/10)',
+                q: 'علل: تعاقب فصول السنة الأربعة؟',
+                options: ['بسبب دوران الأرض حول محورها كل 24 ساعة', 'بسبب ميل محور الأرض ودورانها حول الشمس', 'بسبب دوران القمر حول الأرض', 'بسبب قرب الأرض من القمر'],
+                answer: 1,
+                exp: 'ميل محور الأرض مع دورانها حول الشمس يغير زاوية سقوط أشعة الشمس وكمية الضوء.'
+            },
+            {
+                type: 'why',
+                badge: 'علل (3/10)',
+                q: 'علل: لا تتصادم كواكب المجموعة الشمسية مع بعضها أثناء حركتها حول الشمس؟',
+                options: ['لأنها صغيرة الحجم جداً', 'لأن كل كوكب يدور في مدار بيضاوي خاص به ومختلف البعد عن الشمس', 'لأنها لا تتحرك بسرعة', 'لأن القمر يمنعها من التصادم'],
+                answer: 1,
+                exp: 'انتظام حركة كل كوكب في مداره البيضاوي الخاص يمنع التصادم.'
+            },
+            {
+                type: 'why',
+                badge: 'علل (4/10)',
+                q: 'علل: يظهر الغلاف الجوي لكوكب أورانوس بلون أزرق مخضر؟',
+                options: ['لأنه يحتوي على غاز الأكسجين', 'لوجود غاز الميثان ضمن مكونات غلافه الجوي', 'لأنه قريب جداً من الشمس', 'بسبب وجود الماء السائل'],
+                answer: 1,
+                exp: 'غاز الميثان في غلاف أورانوس ونبتون يمنحهما اللون الأزرق المخضر.'
+            },
+            {
+                type: 'why',
+                badge: 'علل (5/10)',
+                q: 'علل: يظهر القمر منيراً ليلاً على الرغم من أنه جسم معتم؟',
+                options: ['لأنه ينتج ضوءاً ذاتياً مثل النجوم', 'لأنه يعكس ضوء الشمس الساقط عليه', 'بسبب وجود براكين نشطة عليه', 'لأن الأرض تضيئه'],
+                answer: 1,
+                exp: 'القمر جسم معتم ويعكس حوالي 12% من ضوء الشمس الساقط عليه.'
+            },
+            {
+                type: 'why',
+                badge: 'علل (6/10)',
+                q: 'علل: يشاهد المراقب على سطح الأرض وجهاً واحداً فقط للقمر؟',
+                options: ['لأن القمر لا يدور حول نفسه أبداً', 'لأن زمن دورة القمر حول الأرض يساوي زمن دورته حول محوره', 'لأن الأرض تحجب الوجه الآخر', 'لأن القمر ثابت في مكانه'],
+                answer: 1,
+                exp: 'كلا الدورتين تستغرقان نفس الزمن وهو 29.5 يوماً تقريباً.'
+            },
+            {
+                type: 'why',
+                badge: 'علل (7/10)',
+                q: 'علل: حدوث ظاهرة أطوار القمر خلال الشهر العربي؟',
+                options: ['بسبب تغير حجم القمر الحقيقي', 'بسبب دوران القمر حول الأرض وتغير موقعه بالنسبة للشمس والأرض', 'بسبب ميل محور الأرض', 'بسبب كسوف الشمس'],
+                answer: 1,
+                exp: 'يتغير الجزء المضاء الذي نراه من القمر نتيجة تغير موقعه النسبي للشمس والأرض.'
+            },
+            {
+                type: 'why',
+                badge: 'علل (8/10)',
+                q: 'علل: لا يحدث خسوف للقمر في كل طور بدر؟',
+                options: ['لأن القمر يكون أصغر من الأرض', 'لأن مستوى مدار القمر يميل بزاوية 5° تقريباً فلا يقع دائماً على الخط الواصل بين الشمس والأرض', 'لأن الشمس تتحرك سريعاً', 'لأن الخسوف يحدث نهاراً فقط'],
+                answer: 1,
+                exp: 'ميل مدار القمر بنحو 5 درجات يجعله لا يمر دائماً بظل الأرض في كل بدر.'
+            },
+            {
+                type: 'why',
+                badge: 'علل (9/10)',
+                q: 'علل: الأجسام المعتمة يتكون لها ظل عند وضعها في مسار الضوء؟',
+                options: ['لأنها تسمح بنفاذ الضوء خلالها', 'لأنها لا تسمح بنفاذ الضوء خلالها', 'لأنها تعكس كل الضوء', 'لأنها ساخنة جداً'],
+                answer: 1,
+                exp: 'عدم نفاذ الضوء خلال الأجسام المعتمة يكون منطقة مظلمة خلفها تُعرف بالظل.'
+            },
+            {
+                type: 'why',
+                badge: 'علل (10/10)',
+                q: 'علل: اختلاف عدد ساعات الليل والنهار في فصول السنة المختلفة؟',
+                options: ['بسبب تغير سرعة الأرض', 'بسبب اختلاف ميل محور الأرض بالنسبة للشمس باختلاف فصول السنة', 'بسبب أطوار القمر', 'بسبب كواكب المجموعة الخارجية'],
+                answer: 1,
+                exp: 'يميل القطب الشمالي نحو الشمس صيفاً (نهار أطول) وبعيداً عنها شتاءً (ليل أطول).'
+            }
+        ];
+
+        // App State
+        let currentIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let zoomLevel = 1;
+
+        // Web Audio API Sound Effects (no external URLs)
+        function playSound(isCorrect) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                if (isCorrect) {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+                    osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.15); // G5
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.25);
+                } else {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.25);
+                }
+            } catch (e) {}
+        }
+
+        // Zoom Logic
+        function adjustZoom(delta) {
+            zoomLevel = Math.min(1.5, Math.max(0.7, +(zoomLevel + delta).toFixed(1)));
+            applyZoom();
+        }
+        function resetZoom() {
+            zoomLevel = 1;
+            applyZoom();
+        }
+        function applyZoom() {
+            const container = document.getElementById('zoom-container');
+            container.style.transform = `scale(${zoomLevel})`;
+            document.getElementById('zoom-level').textContent = `${Math.round(zoomLevel * 100)}%`;
+        }
+
+        // Start Quiz
+        function startQuiz() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        // Render Current Question
+        function renderQuestion() {
+            const item = questions[currentIndex];
+            document.getElementById('current-q-num').textContent = currentIndex + 1;
+            document.getElementById('total-q-num').textContent = questions.length;
+            document.getElementById('question-text').textContent = item.q;
+
+            // Badge styling
+            const badge = document.getElementById('section-badge');
+            badge.textContent = item.badge;
+            badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold border ';
+            if (item.type === 'mcq') badge.className += 'bg-sky-500/20 text-sky-300 border-sky-400/30';
+            if (item.type === 'tf') badge.className += 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30';
+            if (item.type === 'what') badge.className += 'bg-amber-500/20 text-amber-300 border-amber-400/30';
+            if (item.type === 'why') badge.className += 'bg-purple-500/20 text-purple-300 border-purple-400/30';
+
+            // Progress Bar
+            const pct = ((currentIndex + 1) / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+
+            // Update live scores
+            let correct = 0, wrong = 0;
+            userAnswers.forEach((ans, idx) => {
+                if (ans !== null) {
+                    if (ans === questions[idx].answer) correct++;
+                    else wrong++;
+                }
+            });
+            document.getElementById('score-correct').textContent = correct;
+            document.getElementById('score-wrong').textContent = wrong;
+
+            // Options
+            const optsContainer = document.getElementById('options-container');
+            optsContainer.innerHTML = '';
+            const chosen = userAnswers[currentIndex];
+
+            item.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn w-full text-right p-4 rounded-2xl border-2 font-bold text-base sm:text-lg flex items-center justify-between gap-3 ';
+
+                if (chosen === null) {
+                    btn.className += 'bg-slate-800/70 border-slate-600/80 text-slate-100';
+                    btn.onclick = () => selectOption(idx);
+                } else {
+                    btn.disabled = true;
+                    if (idx === item.answer) {
+                        btn.className += 'bg-emerald-500/20 border-emerald-400 text-emerald-200';
+                    } else if (idx === chosen && chosen !== item.answer) {
+                        btn.className += 'bg-rose-500/20 border-rose-400 text-rose-200';
+                    } else {
+                        btn.className += 'bg-slate-800/40 border-slate-700/50 text-slate-400 opacity-75';
+                    }
+                }
+
+                const label = document.createElement('span');
+                label.textContent = optText;
+                btn.appendChild(label);
+
+                if (chosen !== null) {
+                    const icon = document.createElement('span');
+                    icon.className = 'text-xl';
+                    if (idx === item.answer) icon.textContent = '✅';
+                    else if (idx === chosen && chosen !== item.answer) icon.textContent = '❌';
+                    btn.appendChild(icon);
+                }
+
+                optsContainer.appendChild(btn);
+            });
+
+            // Feedback Box
+            const fbBox = document.getElementById('feedback-box');
+            if (chosen !== null) {
+                const isRight = chosen === item.answer;
+                fbBox.classList.remove('hidden');
+                fbBox.className = `mt-6 p-4 rounded-2xl border animate-fade-in ${isRight ? 'bg-emerald-500/15 border-emerald-400/40' : 'bg-rose-500/15 border-rose-400/40'}`;
+                document.getElementById('feedback-icon').textContent = isRight ? '🎉' : '💡';
+                document.getElementById('feedback-title').textContent = isRight ? 'إجابة صحيحة! أحسنت يا بطل' : 'إجابة غير صحيحة، الإجابة الصحيحة موضحة أعلاه';
+                document.getElementById('feedback-title').className = `font-extrabold text-base mb-1 ${isRight ? 'text-emerald-300' : 'text-rose-300'}`;
+                document.getElementById('feedback-explanation').textContent = item.exp;
+            } else {
+                fbBox.classList.add('hidden');
+            }
+
+            // Nav Buttons
+            document.getElementById('prev-btn').disabled = currentIndex === 0;
+            const nextBtn = document.getElementById('next-btn');
+            if (currentIndex === questions.length - 1) {
+                nextBtn.textContent = 'إنهاء وعرض النتيجة 🏆';
+            } else {
+                nextBtn.textContent = 'التالي ←';
+            }
+        }
+
+        function selectOption(idx) {
+            if (userAnswers[currentIndex] !== null) return;
+            userAnswers[currentIndex] = idx;
+            const isCorrect = idx === questions[currentIndex].answer;
+            playSound(isCorrect);
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            const studentName = document.getElementById('student-name').value.trim();
+            document.getElementById('result-student-name').textContent = studentName ? `الطالب / الطالبة: ${studentName}` : '';
+
+            let totalCorrect = 0;
+            let stats = { mcq: 0, tf: 0, what: 0, why: 0 };
+
+            userAnswers.forEach((ans, idx) => {
+                if (ans === questions[idx].answer) {
+                    totalCorrect++;
+                    stats[questions[idx].type]++;
+                }
+            });
+
+            const pct = Math.round((totalCorrect / questions.length) * 100);
+            document.getElementById('final-percentage').textContent = `${pct}%`;
+            document.getElementById('final-score-text').textContent = `${totalCorrect} / ${questions.length}`;
+
+            document.getElementById('stat-mcq').textContent = `${stats.mcq} / 20`;
+            document.getElementById('stat-tf').textContent = `${stats.tf} / 10`;
+            document.getElementById('stat-what').textContent = `${stats.what} / 5`;
+            document.getElementById('stat-why').textContent = `${stats.why} / 10`;
+
+            const msgEl = document.getElementById('result-message');
+            const emojiEl = document.getElementById('result-emoji');
+            if (pct >= 90) {
+                emojiEl.textContent = '🏆';
+                msgEl.textContent = 'ممتاز جداً! أداء رائع ومتميز، مستر ناصر رحيم فخور بك 🌟';
+            } else if (pct >= 75) {
+                emojiEl.textContent = '🥇';
+                msgEl.textContent = 'جيد جداً! مستوى ممتاز مع مراجعة بسيطة للنقاط المتبقية 👏';
+            } else if (pct >= 50) {
+                emojiEl.textContent = '📚';
+                msgEl.textContent = 'جيد! حاول مراجعة الشرح وإعادة الاختبار لتحقيق درجة أعلى 💪';
+            } else {
+                emojiEl.textContent = '🌱';
+                msgEl.textContent = 'لا تيأس! ذاكر الدرس مرة أخرى وأعد المحاولة وستتفوق بإذن الله ✨';
+            }
+        }
+
+        function restartQuiz() {
+            currentIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('welcome-screen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
